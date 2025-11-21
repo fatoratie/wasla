@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بحر الكلمات - القائمة الرئيسية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        .water-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(102, 126, 234, 0.8) 0%, 
+                rgba(78, 205, 196, 0.9) 50%, 
+                rgba(68, 160, 141, 1) 100%);
+            z-index: 0;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: wave 10s infinite linear;
+        }
+
+        .wave:nth-child(1) {
+            top: 20%;
+            animation-duration: 12s;
+            opacity: 0.3;
+        }
+
+        .wave:nth-child(2) {
+            top: 40%;
+            animation-duration: 15s;
+            animation-delay: -5s;
+            opacity: 0.1;
+        }
+
+        .wave:nth-child(3) {
+            top: 60%;
+            animation-duration: 18s;
+            animation-delay: -10s;
+            opacity: 0.25;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translateX(-50%) rotate(0deg);
+            }
+            100% {
+                transform: translateX(0%) rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            border-radius: 25px 25px 0 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #750D6E 0%, #002060 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px 25px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 6px;
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            background: white;
+            font-size: 30px;
+        }
+
+        .header-center {
+            flex: 1;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+        }
+
+        .about-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .about-btn:hover {
+            background: rgba(0, 0, 0, 0.5);
+            transform: scale(1.1);
+        }
+
+        .levels-path {
+            padding: 25px 20px 30px;
+            max-height: calc(100vh - 150px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            background-image: url('blue-calm.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .levels-path::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(102, 126, 234, 0.2);
+            pointer-events: none;
+        }
+
+        .levels-path::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: wave 15s infinite linear;
+            pointer-events: none;
+        }
+
+        .levels-path::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .levels-path::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .levels-path::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .levels-path::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .level-btn {
+            position: relative;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border: 4px solid white;
+            animation: float 3s ease-in-out infinite;
+            text-decoration: none;
+        }
+
+        .level-btn:hover {
+            transform: scale(1.15) translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .level-btn:active {
+            transform: scale(1.05);
+        }
+
+        .level-btn:nth-child(odd) {
+            margin-right: 15%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .level-btn:nth-child(even) {
+            margin-left: 15%;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+
+        .level-btn:nth-child(3n) {
+            margin: 15px auto;
+            background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+        }
+
+        .level-btn:nth-child(4n) {
+            margin-right: 20%;
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+        }
+
+        .level-btn:nth-child(5n) {
+            margin-left: 20%;
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .level-btn:nth-child(even) {
+            animation-delay: -1s;
+        }
+
+        .level-btn:nth-child(3n) {
+            animation-delay: -2s;
+        }
+
+        /* المرحلة المقفلة */
+        .level-btn.locked {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            cursor: not-allowed;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* المرحلة المكتملة */
+        .level-btn.completed {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+
+        /* أيقونة الحالة */
+        .status-icon {
+            font-size: 30px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* رقم المرحلة */
+        .level-number {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* نجوم المرحلة المكتملة */
+        .stars {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2px;
+            font-size: 13px;
+        }
+
+        /* المرحلة الحالية */
+        .level-btn.current {
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.7);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 20px rgba(78, 205, 196, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(78, 205, 196, 0);
+            }
+        }
+
+        /* فقاعات مائية */
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                bottom: calc(100vh - 150px);
+                opacity: 0;
+            }
+        }
+
+        .bubble:nth-child(1) {
+            left: 10%;
+            width: 35px;
+            height: 35px;
+            animation-delay: 0s;
+            animation-duration: 12s;
+        }
+
+        .bubble:nth-child(2) {
+            left: 30%;
+            width: 50px;
+            height: 50px;
+            animation-delay: 2s;
+            animation-duration: 15s;
+        }
+
+        .bubble:nth-child(3) {
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            animation-delay: 4s;
+            animation-duration: 10s;
+        }
+
+        .bubble:nth-child(4) {
+            left: 70%;
+            width: 45px;
+            height: 45px;
+            animation-delay: 6s;
+            animation-duration: 13s;
+        }
+
+        .bubble:nth-child(5) {
+            left: 85%;
+            width: 40px;
+            height: 40px;
+            animation-delay: 8s;
+            animation-duration: 14s;
+        }
+
+        /* نافذة الرسالة المنبثقة */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        .modal-message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        .modal-btn-secondary {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(149, 165, 166, 0.3);
+        }
+
+        .modal-btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(149, 165, 166, 0.4);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 0;
+            }
+
+            .level-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 24px;
+            }
+
+            .modal-content {
+                padding: 25px 20px;
+            }
+
+            .modal-title {
+                font-size: 20px;
+            }
+
+            .modal-message {
+                font-size: 14px;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .modal-btn {
+                width: 100%;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="water-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="container">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        
+        <header>
+            <div class="app-icon">
+            <img src="icon.png" alt="أيقونة اللعبة">
+            </div>
+            <div class="header-center">
+                <div class="title">بحر الكلمات</div>
+                <div class="subtitle">اكتشف الكلمات </div>
+            </div>
+            <a href="data/about.html" class="about-btn" title="حول التطبيق">
+                ❓
+            </a>
+        </header>
+
+        <div class="levels-path" id="levels-path">
+            <!-- سيتم إضافة أزرار المراحل هنا بواسطة JavaScript -->
+        </div>
+    </div>
+
+    <!-- نافذة الرسالة المنبثقة -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <div class="modal-title">لقد أكملت هذه المرحلة بالفعل!</div>
+            <div class="modal-message">تهانينا! لقد أنهيت هذه المرحلة بنجاح . هل تريد إعادة اللعب؟</div>
+            <div class="modal-buttons">
+                <a href="#" class="modal-btn modal-btn-primary" id="replayBtn">🔄 إعادة المرحلة</a>
+                <button class="modal-btn modal-btn-secondary" id="closeModalBtn">✖ إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // تعريف المراحل - يمكن التحكم في كل مرحلة هنا
+        // ============================================
+        const levels = [
+            { number: 1, status: 'completed', url: '1.html' },
+            { number: 2, status: 'available', url: '2.html' },// المرحلة الحالية
+            { number: 3, status: 'locked', url: 'data/3.html' },
+            { number: 4, status: 'locked', url: 'data/4.html' },  
+            { number: 5, status: 'locked', url: 'data/5.html' },
+            { number: 6, status: 'locked', url: 'data/6.html' },
+            { number: 7, status: 'locked', url: 'data/7.html' },
+            { number: 8, status: 'locked', url: 'data/8.html' },
+            { number: 9, status: 'locked', url: 'data/9.html' },
+            { number: 10, status: 'locked', url: 'data/10.html' },
+            { number: 11, status: 'locked', url: '' },
+            { number: 12, status: 'locked', url: '' },
+            { number: 13, status: 'locked', url: '' },
+            { number: 14, status: 'locked', url: '' },
+            { number: 15, status: 'locked', url: '' },
+            { number: 16, status: 'locked', url: '' },
+            { number: 17, status: 'locked', url: '' },
+            { number: 18, status: 'locked', url: '' },
+            { number: 19, status: 'locked', url: '' },
+            { number: 20, status: 'locked', url: '' },
+            { number: 21, status: 'locked', url: '' },
+            { number: 22, status: 'locked', url: '' },
+            { number: 23, status: 'locked', url: '' },
+            { number: 24, status: 'locked', url: '' },
+            { number: 25, status: 'locked', url: '' },
+            { number: 26, status: 'locked', url: '' },
+            { number: 27, status: 'locked', url: '' },
+            { number: 28, status: 'locked', url: '' },
+            { number: 29, status: 'locked', url: '' },
+            { number: 30, status: 'locked', url: '' },
+            { number: 31, status: 'locked', url: '' },
+            { number: 32, status: 'locked', url: '' },
+            { number: 33, status: 'locked', url: '' },
+            { number: 34, status: 'locked', url: '' },
+            { number: 35, status: 'locked', url: '' }
+        ];
+
+        // ============================================
+        // الأيقونات لكل حالة
+        // ============================================
+        const statusIcons = {
+            locked: '🔒',      // مرحلة مقفلة
+            available: '🔥',   // مرحلة متاحة (الحالية)
+            completed: '🏆'    // مرحلة مكتملة
+        };
+
+        // ============================================
+        // إنشاء أزرار المراحل
+        // ============================================
+        const levelsPath = document.getElementById('levels-path');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const replayBtn = document.getElementById('replayBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        levels.forEach(level => {
+            const levelBtn = document.createElement('a');
+            levelBtn.className = 'level-btn';
+            
+            // تحديد حالة المرحلة
+            if (level.status === 'completed') {
+                // مرحلة مكتملة
+                levelBtn.classList.add('completed');
+                levelBtn.href = 'javascript:void(0);'; // منع الانتقال المباشر
+                levelBtn.innerHTML = `
+                    <span class="level-number">${level.number}</span>
+                    <span class="status-icon">${statusIcons.completed}</span>
+                    <div class="stars">🥇</div>
+                `;
+                
+                // إضافة حدث النقر لإظهار الرسالة
+                levelBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCompletedModal(level.url);
+                });
+                
+            } else if (level.status === 'available') {
+                // المرحلة الحالية (متاحة)
+                levelBtn.classList.add('current');
+                levelBtn.href = level.url;
+                levelBtn.innerHTML = `
+                    <span class="level-number">${level.number}</span>
+                    <span class="status-icon">${statusIcons.available}</span>
+                `;
+            } else {
+                // مرحلة مقفلة
+                levelBtn.classList.add('locked');
+                levelBtn.removeAttribute('href');
+                levelBtn.style.pointerEvents = 'none';
+                levelBtn.innerHTML = `
+                    <span class="status-icon">${statusIcons.locked}</span>
+                `;
+            }
+
+            levelsPath.appendChild(levelBtn);
+        });
+
+        // ============================================
+        // وظائف النافذة المنبثقة
+        // ============================================
+        function showCompletedModal(levelUrl) {
+            modalOverlay.classList.add('active');
+            replayBtn.href = levelUrl;
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        // إغلاق النافذة عند النقر على زر الإغلاق
+        closeModalBtn.addEventListener('click', closeModal);
+
+        // إغلاق النافذة عند النقر على الخلفية
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // إغلاق النافذة عند الضغط على مفتاح Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

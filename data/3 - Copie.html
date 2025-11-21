@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>وصلة الكلمات</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            border-radius: 20px 20px 0 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #750D6E 0%, #002060 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 4px;
+        }
+
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-center {
+            flex: 1;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 10px;
+        }
+
+        .level-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .game-content {
+            padding: 15px;
+        }
+
+        .score-panel {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 2px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .score-icon {
+            font-size: 18px;
+        }
+
+        .medals-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .medal {
+            font-size: 22px;
+            animation: medalPop 0.5s ease;
+        }
+
+        @keyframes medalPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .letters-container {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 15px;
+            padding: 20px 12px;
+            margin-bottom: 12px;
+            border: 2px solid rgba(102, 126, 234, 0.15);
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-areas:
+                ". top ."
+                "left center right"
+                ". bottom .";
+            gap: 6px;
+            max-width: 280px;
+            margin: 0 auto;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .letter:nth-child(1) {
+            grid-area: top;
+        }
+
+        .letter:nth-child(2) {
+            grid-area: left;
+        }
+
+        .letter:nth-child(3) {
+            grid-area: center;
+        }
+
+        .letter:nth-child(4) {
+            grid-area: right;
+        }
+
+        .letter:nth-child(5) {
+            grid-area: bottom;
+        }
+
+        .letter {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #2c3e50;
+            border: 3px solid #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            position: relative;
+        }
+
+        .letter.empty {
+            background: transparent;
+            border: 2px dashed rgba(102, 126, 234, 0.2);
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .letter:not(.empty):hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            border-color: #764ba2;
+        }
+
+        .letter.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(0.9);
+            border-color: #764ba2;
+        }
+
+        .action-area {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            align-items: stretch;
+        }
+
+        .current-word-display {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 8px 12px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #667eea;
+            border: 2px solid #ffd700;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.25);
+            letter-spacing: 1px;
+        }
+
+        .current-word-display.hint {
+            font-size: 12px;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .btn-clear {
+            width: 80px;
+            padding: 8px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+        }
+
+        .btn-clear:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .words-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 2px solid rgba(102, 126, 234, 0.15);
+            min-height: 60px;
+        }
+
+        .words-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 35px;
+        }
+
+        .word-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            animation: wordAppear 0.5s ease;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        @keyframes wordAppear {
+            0% { 
+                opacity: 0;
+                transform: scale(0.5) translateY(-20px);
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            padding: 8px;
+            width: 100%;
+        }
+
+        .star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 24px;
+            animation: starFloat 1s ease-out forwards;
+        }
+
+        @keyframes starFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-50px) rotate(180deg) scale(1.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg) scale(0);
+            }
+        }
+
+        .reward-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reward-content {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            max-width: 350px;
+            animation: rewardPop 0.5s ease;
+        }
+
+        @keyframes rewardPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .reward-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: rewardRotate 1s ease infinite;
+        }
+
+        @keyframes rewardRotate {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .reward-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .reward-subtext {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .completion-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .start-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .completion-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            color: white;
+            animation: rewardPop 0.5s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .start-content {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            color: white;
+            animation: rewardPop 0.5s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .completion-icon, .start-icon {
+            font-size: 100px;
+            margin-bottom: 25px;
+            animation: rewardRotate 2s ease infinite;
+        }
+
+        .completion-title, .start-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .completion-message, .start-message {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .completion-btn, .start-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .start-btn {
+            color: #4ecdc4;
+        }
+
+        .completion-btn:hover, .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 0;
+                border-radius: 15px;
+            }
+
+            .letters-grid {
+                max-width: 250px;
+                gap: 5px;
+            }
+
+            .letter {
+                width: 60px;
+                height: 60px;
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="app-icon">
+                <img src="icon.png" alt="أيقونة اللعبة">
+            </div>
+            <div class="header-center">
+                <div class="title">وصلة الكلمات</div>
+                <div class="subtitle">اكتشف الكلمات </div>
+            </div>
+            <div class="level-badge">
+                <span>المرحلة 3</span>
+                <span>⭐</span>
+                <span id="score-display">000</span>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <div class="score-panel">
+                <div class="score-row">
+                    <div class="score-item">
+                        <span class="score-icon">🎯</span>
+                        <span>الهدف: 200 ⭐</span>
+                    </div>
+                    <div class="medals-row" id="medals-container"></div>
+                </div>
+            </div>
+
+            <div class="letters-container">
+                <div class="letters-grid" id="letters"></div>
+            </div>
+
+            <div class="action-area">
+                <div class="current-word-display hint" id="current-word">
+                    اضغط على الحروف
+                </div>
+                <button class="btn-clear" onclick="resetLetters()">
+                    <span>↺</span>
+                    <span>مسح</span>
+                </button>
+            </div>
+
+            <div class="words-panel">
+                <div class="words-list" id="words-list">
+                    <div class="empty-state">لم يتم اكتشاف أي كلمة بعد</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="reward-overlay" id="reward-overlay">
+        <div class="reward-content">
+            <div class="reward-icon">🏆</div>
+            <div class="reward-text">مبروك!</div>
+            <div class="reward-subtext">لقد حصلت على ميدالية جديدة</div>
+        </div>
+    </div>
+
+    <div class="start-modal" id="start-modal">
+        <div class="start-content">
+            <div class="start-icon">🎮</div>
+            <div class="start-title">مرحباً بك في المرحلة الثالثة!</div>
+            <div class="start-message">
+                رصيدك الحالي: 400 نقطة<br>
+                يجب عليك الفوز بـ 200 نقطة وجمع 4 ميداليات 🏅<br>
+                للمرور إلى المرحلة الموالية
+            </div>
+            <button class="start-btn" onclick="closeStartModal()">ابدأ</button>
+        </div>
+    </div>
+
+    <div class="completion-modal" id="completion-modal" style="display: none;">
+        <div class="completion-content">
+            <div class="completion-icon">🎉</div>
+            <div class="completion-title">تهانينا!</div>
+            <div class="completion-message">لقد أنجزت جميع المستويات في هذه المرحلة</div>
+            <div class="completion-message">رصيدك الان هو 600 نقطة</div>
+            <button class="completion-btn" onclick="goToNextStage()">انقر هنا للمرور إلى المرحلة الموالية</button>
+        </div>
+    </div>
+
+    <script>
+        let currentWord = '';
+        let discoveredWords = [];
+        let score = 0;
+        let level = 1;
+        let medalCount = 0;
+        let selectedLetters = [];
+        
+        const medalThresholds = [50, 100, 150, 200];
+        
+        const soundCorrect = new Audio('1.mp3');
+        const soundWrong = new Audio('2.mp3');
+        const soundReward = new Audio('3.mp3');
+        
+        function playSound(sound) {
+            sound.currentTime = 0;
+            sound.play().catch(e => console.log('Error playing sound:', e));
+        }
+        
+        // دالة لبعثرة المصفوفة (Fisher-Yates shuffle)
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        const levelsOriginal = [
+            {
+                letters: ['ك', 'و', 'ر'],
+                words: ['كور', 'وكر', 'ورك']
+            },
+            {
+                letters: ['د', 'ن', 'ب'],
+                words: ['دنب', 'بند', 'بدن', 'ندب']
+            },
+            {
+                letters: ['ع', 'ق', 'ل'],
+                words: ['عقل', 'علق', 'لعق']
+            },
+            {
+                letters: ['ب', 'ن', 'ت'],
+                words: ['بنت', 'تبن', 'نتب', 'نبت']
+            },
+            {
+                letters: ['ق', 'م', 'ر'],
+                words: ['قمر', 'مقر','رقم', 'قرم', 'مرق', 'رمق']
+            },
+            {
+                letters: ['ف', 'ق', 'ر'],
+                words: ['فقر', 'قفر', 'قرف', 'رفق', 'فرق']
+            },
+            {
+                letters: ['ن', 'س', 'ر'],
+                words: ['نسر', 'رسن', 'سرن']
+            },
+            {
+                letters: ['ص', 'ب', 'ر'],
+                words: ['صبر', 'صرب', 'برص', 'بصر']
+
+            },
+            {
+                letters: ['ع', 'ل', 'س'],
+                words: ['عسل', 'سعل', 'لسع', 'سلع']
+            },
+            {
+                letters: ['ن', 'ف', 'س'],
+                words: ['نفس', 'سفن', 'نسف']
+            },
+            {
+                letters: ['ب', 'ل', 'ح'],
+                words: ['حبل', 'بلح', 'حلب']
+            },
+            {
+                letters: ['ح', 'ص', 'ت', 'ر'],
+                words: ['حصرت', 'تحصر', 'صرحت', 'تصرح', 'تحرص', 'حرصت']
+            },
+            {
+                letters: ['ط', 'ا', 'ب', 'ل'],
+                words: ['طبال', 'طالب', 'طلاب', 'بطال', 'لباط', 'بلاط', 'باطل']
+            },
+            {
+                letters: ['ق', 'ي', 'د', 'م'],
+                words: ['قديم', 'يقدم', 'مقدي']
+            },
+            {
+                letters: ['ج', 'س', 'ي', 'م'],
+                words: ['جسيم', 'يمجس', 'يمسج', 'جسمي', 'يجسم', 'يمسج']
+            },
+            {
+                letters: ['ر', 'ة', 'س', 'م'],
+                words: ['رسمة', 'مسرة', 'سمرة', 'مرسة']
+            },
+            {
+                letters: ['ح', 'ا', 'س', 'ن'],
+                words: ['حسنا', 'حسان', 'احسن', 'حاسن', 'سانح', 'نحسا']
+            },
+            {
+                letters: ['ت',  'ا','م', 'س'],
+                words: ['تماس', 'اتسم', 'سمات', 'امست']
+            },
+            {
+                letters: ['ي', 'ر','ض', 'ع'],
+                words: ['رضيع', 'عريض', 'ضريع', 'يرضع', 'يعرض']
+            },
+            {
+
+                letters: ['ح', 'ل', 'ت', 'م'],
+                words: ['حلمت', 'ملحت', 'لمحت', 'تملح', 'تلمح', 'تحمل', 'تلحم', 'تحلم', 'لحمت']
+            },
+            {
+                letters: ['و', 'ل', 'ي', 'د'],
+                words: ['وليد', 'يولد', 'ولدي', 'دولي', 'دلوي']
+            },
+            {
+                letters: ['ك', 'ب', 'ي', 'ر', 'ت'],
+                words: ['تكبير', 'تبريك', 'يتكبر', 'يتركب', 'تبكير', 'تركيب']
+            },
+            {
+                letters: ['ع', 'ف', 'ت', 'ي', 'ر'],
+                words: ['تعريف', 'عفريت', 'يتعرف', 'يترفع', 'تعرفي', 'يتفرع', 'ترفعي ', 'تفرعي', 'تفريع', 'ترفيع']
+            }
+
+            // أضف باقي المستويات هنا...
+        ];
+
+        // بعثرة المستويات والكلمات في كل مستوى عند تحميل الصفحة
+        const levels = shuffleArray(levelsOriginal).map(level => ({
+            letters: level.letters,
+            words: shuffleArray(level.words)
+        }));
+
+        // دالة لحساب عدد الكلمات المطلوبة حسب العدد الكلي
+        function getRequiredWords(totalWords) {
+            if (totalWords <= 3) {
+                return 2;
+            } else if (totalWords >= 4 && totalWords <= 6) {
+                return 4;
+            } else if (totalWords >= 7) {
+                return 5;
+            }
+            return totalWords;
+        }
+
+        function initializeLevel() {
+            const currentLevel = levels[level - 1];
+            const lettersContainer = document.getElementById('letters');
+            lettersContainer.innerHTML = '';
+            
+            const letterCount = currentLevel.letters.length;
+            
+            if (letterCount === 3) {
+                const positions = [0, 1, 3];
+                for (let i = 0; i < 5; i++) {
+                    const letterElement = document.createElement('div');
+                    const posIndex = positions.indexOf(i);
+                    
+                    if (posIndex !== -1 && posIndex < letterCount) {
+                        letterElement.className = 'letter';
+                        letterElement.innerText = currentLevel.letters[posIndex];
+                        letterElement.onclick = () => selectLetter(letterElement);
+                    } else {
+                        letterElement.className = 'letter empty';
+                    }
+                    lettersContainer.appendChild(letterElement);
+                }
+            } else if (letterCount === 4) {
+                const positions = [0, 1, 3, 4];
+                for (let i = 0; i < 5; i++) {
+                    const letterElement = document.createElement('div');
+                    const posIndex = positions.indexOf(i);
+                    
+                    if (posIndex !== -1) {
+                        letterElement.className = 'letter';
+                        letterElement.innerText = currentLevel.letters[posIndex];
+                        letterElement.onclick = () => selectLetter(letterElement);
+                    } else {
+                        letterElement.className = 'letter empty';
+                    }
+                    lettersContainer.appendChild(letterElement);
+                }
+            } else if (letterCount === 5) {
+                for (let i = 0; i < 5; i++) {
+                    const letterElement = document.createElement('div');
+                    letterElement.className = 'letter';
+                    letterElement.innerText = currentLevel.letters[i];
+                    letterElement.onclick = () => selectLetter(letterElement);
+                    lettersContainer.appendChild(letterElement);
+                }
+            } else {
+                for (let i = 0; i < 5; i++) {
+                    const letterElement = document.createElement('div');
+                    
+                    if (i < letterCount) {
+                        letterElement.className = 'letter';
+                        letterElement.innerText = currentLevel.letters[i];
+                        letterElement.onclick = () => selectLetter(letterElement);
+                    } else {
+                        letterElement.className = 'letter empty';
+                    }
+                    lettersContainer.appendChild(letterElement);
+                }
+            }
+            
+            discoveredWords = [];
+            selectedLetters = [];
+            
+            updateScore();
+        }
+
+        function selectLetter(element) {
+            if (!element.classList.contains('selected')) {
+                element.classList.add('selected');
+                currentWord += element.innerText;
+                selectedLetters.push(element);
+                const display = document.getElementById('current-word');
+                display.innerText = currentWord;
+                display.classList.remove('hint');
+                
+                // التحقق التلقائي من الكلمة
+                checkWordAutomatically();
+            }
+        }
+
+        function checkWordAutomatically() {
+            const currentLevel = levels[level - 1];
+            const requiredWords = getRequiredWords(currentLevel.words.length);
+            
+            if (currentWord.length > 0 && currentLevel.words.includes(currentWord)) {
+                if (!discoveredWords.includes(currentWord)) {
+                    playSound(soundCorrect);
+                    
+                    discoveredWords.push(currentWord);
+                    
+                    const wordsList = document.getElementById('words-list');
+                    if (discoveredWords.length === 1) {
+                        wordsList.innerHTML = '';
+                    }
+                    
+                    const wordTag = document.createElement('div');
+                    wordTag.className = 'word-tag';
+                    wordTag.innerText = currentWord;
+                    wordsList.appendChild(wordTag);
+                    
+                    score += currentWord.length;
+                    updateScore();
+                    
+                    createStars();
+                    checkReward();
+                    
+                    if (score >= 200 && medalCount >= 4) {
+                        setTimeout(() => {
+                            playSound(soundReward);
+                            document.getElementById('completion-modal').style.display = 'flex';
+                        }, 1500);
+                    }
+                    
+                    if (discoveredWords.length >= requiredWords) {
+                        setTimeout(advanceToNextLevel, 1000);
+                    }
+                    
+                    // إعادة تعيين بعد الكلمة الصحيحة
+                    setTimeout(resetLetters, 500);
+                }
+            }
+        }
+
+        function advanceToNextLevel() {
+            if (score >= 200 && medalCount >= 4) {
+                return;
+            }
+            
+            if (level < levels.length) {
+                level++;
+                initializeLevel();
+                createStars();
+            }
+        }
+
+        function closeStartModal() {
+            document.getElementById('start-modal').style.display = 'none';
+        }
+
+        function goToNextStage() {
+            window.location.href = 'wasla4.html';
+        }
+
+        function resetLetters() {
+            currentWord = '';
+            const display = document.getElementById('current-word');
+            display.innerText = 'اضغط على الحروف';
+            display.classList.add('hint');
+            selectedLetters.forEach(letter => {
+                letter.classList.remove('selected');
+            });
+            selectedLetters = [];
+        }
+
+        function createStars() {
+            const starCount = 20;
+            const emojis = ['⭐', '✨', '🌟', '💫'];
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                star.style.left = `${Math.random() * window.innerWidth}px`;
+                star.style.top = `${Math.random() * window.innerHeight}px`;
+                document.body.appendChild(star);
+                
+                setTimeout(() => star.remove(), 1000);
+            }
+        }
+
+        function checkReward() {
+            const previousMedalCount = medalCount;
+            for (let i = medalCount; i < medalThresholds.length; i++) {
+                if (score >= medalThresholds[i]) {
+                    medalCount = i + 1;
+                } else {
+                    break;
+                }
+            }
+            
+            if (medalCount > previousMedalCount) {
+                playSound(soundReward);
+                
+                const overlay = document.getElementById('reward-overlay');
+                overlay.style.display = 'flex';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 2500);
+                
+                updateMedals();
+            }
+        }
+
+        function updateMedals() {
+            const medalsContainer = document.getElementById('medals-container');
+            medalsContainer.innerHTML = '';
+            const medalEmojis = ['🥉', '🥈', '🥇', '🏆'];
+            
+            for (let i = 0; i < medalCount; i++) {
+                const medal = document.createElement('div');
+                medal.className = 'medal';
+                medal.innerText = medalEmojis[i] || '🏆';
+                medalsContainer.appendChild(medal);
+            }
+        }
+
+        function updateScore() {
+            document.getElementById('score-display').innerText = score.toString().padStart(3, '0');
+        }
+
+        initializeLevel();
+    </script>
+</body>
+</html>
